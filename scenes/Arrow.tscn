@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Arrow.gd" id="1_arrow"]
+
+[node name="Arrow" type="Node2D"]
+script = ExtResource("1_arrow")
+
+[node name="BodyLine" type="Line2D" parent="."]
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="HeadPoly" type="Polygon2D" parent="."]

@@ -1,0 +1,9 @@
+{
+  "levels": [
+    "res://data/level_01.json",
+    "res://data/level_02.json",
+    "res://data/level_03.json",
+    "res://data/level_04.json",
+    "res://data/level_05.json"
+  ]
+}

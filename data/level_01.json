@@ -1,0 +1,53 @@
+{
+	"arrows": [
+		{
+			"cells": [
+				[0, 0],
+				[1, 0],
+				[2, 0]
+			],
+			"color": "#4ECDC4",
+			"id": "a1"
+		},
+		{
+			"cells": [
+				[3, 2],
+				[3, 1],
+				[3, 0]
+			],
+			"color": "#FF6B6B",
+			"id": "a2"
+		},
+		{
+			"cells": [
+				[2, 1],
+				[1, 1]
+			],
+			"color": "#FFE66D",
+			"id": "a3"
+		},
+		{
+			"cells": [
+				[0, 2],
+				[0, 3]
+			],
+			"color": "#A78BFA",
+			"id": "a4"
+		},
+		{
+			"cells": [
+				[1, 3],
+				[2, 3],
+				[3, 3]
+			],
+			"color": "#60A5FA",
+			"id": "a5"
+		}
+	],
+	"grid_height": 4,
+	"grid_width": 4,
+	"level_id": 1,
+	"max_lives": 3,
+	"name": "First Steps",
+	"time_limit": 45
+}
