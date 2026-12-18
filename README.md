@@ -1,6 +1,8 @@
-# Maze Out! – Tap Puzzle (Godot 4)
+# Funky Arrow! – Tap Puzzle (Godot 4)
 
 Bản dựng lại cơ chế cốt lõi của **Maze Out! – Tap Puzzle** bằng **Godot 4.5 (GDScript)** với 5 màn chơi độ khó tăng dần, dữ liệu màn tách hoàn toàn khỏi code (`JSON`) và công cụ tự kiểm tra độ giải được của màn chơi.
+
+**Chơi bản Web trên itch.io:** [Funky Arrow by jackkhi204](https://jackkhi204.itch.io/funky-arrow)
 
 ---
 
