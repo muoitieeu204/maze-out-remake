@@ -10,12 +10,16 @@ var is_playing: bool = false
 
 @onready var board: Board = %Board
 @onready var hud: HUD = %HUD
+@onready var audio_manager: AudioManager = %AudioManager
 
 
 func _ready() -> void:
+	board.arrow_cleared.connect(_on_arrow_cleared)
 	board.arrow_blocked.connect(_on_arrow_blocked)
 	board.board_cleared.connect(_on_board_cleared)
 	hud.restart_requested.connect(_on_restart_requested)
+	hud.mute_toggled.connect(audio_manager.set_muted)
+	audio_manager.mute_changed.connect(hud.set_muted)
 	hud.retry_requested.connect(_on_restart_requested)
 	hud.next_level_requested.connect(_on_next_level_requested)
 
@@ -66,6 +70,11 @@ func start_level(index: int) -> void:
 	board.load_level(data)
 
 
+func _on_arrow_cleared(_remaining_count: int) -> void:
+	if is_playing:
+		audio_manager.play_arrow_click()
+
+
 func _on_arrow_blocked() -> void:
 	if not is_playing:
 		return
@@ -73,6 +82,8 @@ func _on_arrow_blocked() -> void:
 	hud.set_lives(lives, max_lives)
 	if lives <= 0:
 		_trigger_lose("Out of Hearts!")
+	else:
+		audio_manager.play_incorrect_choice()
 
 
 func _on_board_cleared() -> void:
@@ -80,6 +91,7 @@ func _on_board_cleared() -> void:
 		return
 	is_playing = false
 	board.set_input_locked(true)
+	audio_manager.play_success()
 	var has_next := current_level_idx + 1 < levels.size()
 	hud.show_win(time_left, has_next)
 
@@ -87,6 +99,7 @@ func _on_board_cleared() -> void:
 func _trigger_lose(reason: String) -> void:
 	is_playing = false
 	board.set_input_locked(true)
+	audio_manager.play_fail()
 	hud.show_lose(reason, board.active_arrows.size())
 
 

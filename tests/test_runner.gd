@@ -48,8 +48,11 @@ func test_level_loader_and_validator() -> bool:
 
 	var prev_waves := 0
 	for i: int in levels.size():
-		var waves := LevelValidator.validate_level(levels[i])
-		assert_true(waves >= 1, "level %d valid (waves=%d)" % [i + 1, waves])
+		var res := LevelValidator.solve_level(levels[i])
+		var waves := int(res["waves"])
+		assert_true(res["solvable"], "level %d solvable" % (i + 1))
+		assert_eq(res["min_steps"], levels[i]["arrows"].size(), "level %d min_steps == arrow count" % (i + 1))
+		assert_eq(res["solution"].size(), levels[i]["arrows"].size(), "level %d solution covers all arrows" % (i + 1))
 		assert_true(waves >= prev_waves, "level %d waves (%d) >= prev (%d)" % [i + 1, waves, prev_waves])
 		prev_waves = waves
 	return true
@@ -67,6 +70,9 @@ func test_validator_detects_deadlock() -> bool:
 		],
 	}
 	assert_eq(LevelValidator.validate_level(deadlock), -1, "deadlock cycle returns -1")
+	var res := LevelValidator.solve_level(deadlock)
+	assert_eq(res["solvable"], false, "solve_level marks deadlock unsolvable")
+	assert_eq(res["deadlocked_ids"].size(), 2, "solve_level reports 2 deadlocked arrows")
 	return true
 
 
@@ -146,6 +152,17 @@ func test_main_win_lose_restart() -> bool:
 	assert_eq(main.lives, 3, "retry resets lives to 3")
 	assert_true(main.is_playing, "retry resumes playing")
 	assert_true(not main.hud.overlay_panel.visible, "retry hides overlay")
+
+	# Verify AudioManager mute toggle and SFX playback
+	assert_true(main.audio_manager != null, "AudioManager attached to Main")
+	main.audio_manager.toggle_mute()
+	assert_eq(AudioServer.is_bus_mute(0), true, "toggle_mute mutes Master bus")
+	main.audio_manager.toggle_mute()
+	assert_eq(AudioServer.is_bus_mute(0), false, "toggle_mute unmutes Master bus")
+	main.audio_manager.play_arrow_click()
+	main.audio_manager.play_incorrect_choice()
+	main.audio_manager.play_success()
+	main.audio_manager.play_fail()
 
 	main.queue_free()
 	await process_frame

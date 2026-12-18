@@ -4,6 +4,7 @@ extends Control
 signal restart_requested()
 signal retry_requested()
 signal next_level_requested()
+signal mute_toggled(mute: bool)
 
 const COLOR_HEART_FULL := Color(0.95, 0.34, 0.42, 1.0)
 const COLOR_HEART_EMPTY := Color(0.24, 0.27, 0.38, 1.0)
@@ -12,8 +13,10 @@ const COLOR_TIMER_LOW := Color(1.0, 0.36, 0.40, 1.0)
 
 @onready var level_label: Label = %LevelLabel
 @onready var timer_label: Label = %TimerLabel
+@onready var sound_label: Label = %SoundLabel
 @onready var hearts_container: HBoxContainer = %HeartsContainer
 @onready var restart_button: Button = %RestartButton
+@onready var mute_button: TextureButton = %MuteButton
 
 @onready var overlay_panel: ColorRect = %OverlayPanel
 @onready var overlay_title: Label = %OverlayTitle
@@ -25,6 +28,7 @@ const COLOR_TIMER_LOW := Color(1.0, 0.36, 0.40, 1.0)
 func _ready() -> void:
 	restart_button.pressed.connect(func() -> void: restart_requested.emit())
 	retry_button.pressed.connect(func() -> void: retry_requested.emit())
+	mute_button.pressed.connect(func(is_pressed: bool) -> void: mute_toggled.emit(is_pressed))
 	next_button.pressed.connect(func() -> void: next_level_requested.emit())
 	hide_overlay()
 
@@ -79,6 +83,12 @@ func show_lose(reason: String, remaining_arrows: int) -> void:
 	overlay_panel.visible = true
 	retry_button.grab_focus()
 
+func set_muted(muted: bool) -> void:
+	mute_button.set_pressed_no_signal(muted)
+	if (muted):
+		sound_label.text = "Press M key to unmute sound"
+	else:
+		sound_label.text = "Press M key to mute sound"
 
 func hide_overlay() -> void:
 	overlay_panel.visible = false

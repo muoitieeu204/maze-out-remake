@@ -1,8 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=9 format=3 uid="uid://bmfwpy68g1pvn"]
 
-[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://chsmwjcvbmpm" path="res://scripts/Main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/Board.tscn" id="2_board"]
 [ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/AudioManager.gd" id="4_audio"]
+[ext_resource type="AudioStream" uid="uid://gy6prehh0o0m" path="res://assets/audios/universfield-computer-mouse-click-02-383961.mp3" id="5_jlsqs"]
+[ext_resource type="AudioStream" uid="uid://dtyhkg3xice2s" path="res://assets/audios/lesiakower-error-mistake-sound-effect-incorrect-answer-437420.mp3" id="6_q8u5g"]
+[ext_resource type="AudioStream" uid="uid://ctym3tfftvlvn" path="res://assets/audios/freesound_community-correct-choice-43861.mp3" id="7_lhr70"]
+[ext_resource type="AudioStream" uid="uid://bsrf7dq3wffhk" path="res://assets/audios/u_3bsnvt0dsu-spin-fail-295088.mp3" id="8_wp0k4"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -61,3 +66,11 @@ mouse_filter = 2
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[node name="AudioManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_audio")
+arrow_click_sfx = ExtResource("5_jlsqs")
+incorrect_choice_sfx = ExtResource("6_q8u5g")
+success_sfx = ExtResource("7_lhr70")
+fail_sfx = ExtResource("8_wp0k4")
